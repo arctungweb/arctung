@@ -17,6 +17,11 @@ export async function getStaticPaths() {
 const { guide } = Astro.props as { guide: CollectionEntry<'guides'> };
 const { Content } = await render(guide);
 const url = `${SITE.url}/guides/${guide.id}/`;
+const allGuides = await getCollection('guides');
+const relatedGuides = allGuides
+  .filter((item) => item.id !== guide.id && item.data.tag === guide.data.tag)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 
 // dateModified should agree with the sitemap lastmod for the same URL: one
 // freshness story across schema and sitemap, or Google picks whichever it
@@ -95,6 +100,23 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
       >
         <Content />
       </article>
+
+      {relatedGuides.length > 0 && (
+        <aside class="mt-14 border-t border-steel-700/60 pt-8" aria-labelledby="related-guides-heading">
+          <h2 id="related-guides-heading" class="font-display text-xl font-bold text-tung-100">
+            More in {guide.data.tag.toLowerCase()}
+          </h2>
+          <ul class="mt-5 space-y-3">
+            {relatedGuides.map((item) => (
+              <li>
+                <a href={`/guides/${item.id}/`} class="text-copper-300 underline underline-offset-4 hover:text-copper-200">
+                  {item.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       <div class="mt-14 border-t border-steel-700/60 pt-8">
         <p class="font-display text-lg font-bold text-tung-100">Need this material machined to your drawing?</p>

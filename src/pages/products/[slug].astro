@@ -32,7 +32,12 @@ const productLd = {
   url: `${SITE.url}/products/${product.slug}/`,
   brand: { '@type': 'Brand', name: 'ArcTung' },
   category: 'Tungsten copper industrial components',
-  material: product.alloy
+  material: product.alloy,
+  additionalProperty: product.specs.map((row) => ({
+    '@type': 'PropertyValue',
+    name: row.label,
+    value: row.value
+  }))
 };
 
 const breadcrumbLd = {

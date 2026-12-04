@@ -19,11 +19,13 @@ const related = application.productSlugs
   .map((slug) => products.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
+const metaDescription = `${application.tagline}. ${application.keyPoints[0][1]}`;
+
 const pageLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: application.name,
-  description: application.tagline,
+  description: metaDescription,
   url: `${SITE.url}/applications/${application.slug}/`,
   about: { '@type': 'Thing', name: 'Tungsten-copper electrodes' },
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url }
@@ -39,7 +41,6 @@ const breadcrumbLd = {
   ]
 };
 
-const metaDescription = `${application.tagline}. ${application.keyPoints[0][1]}`;
 ---
 
 <Base
